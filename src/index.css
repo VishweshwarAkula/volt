@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&display=swap');
+
+/* Base */
+html, body { min-height: 100vh; }
+body { background: transparent; color: #ffffff; }
+
+/* Font utilities */
+:root { --font-syne: 'Syne', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+.font-syne { font-family: var(--font-syne); }
+
+/* Scrolling background gradient */
+#gradient-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg,
+    rgba(255, 240, 245, 1) 0%,
+    rgba(240, 255, 240, 1) 15%,
+    rgba(255, 255, 224, 1) 30%,
+    rgba(255, 228, 196, 1) 45%,
+    rgba(255, 218, 185, 1) 60%,
+    rgba(255, 192, 203, 1) 75%,
+    rgba(221, 160, 221, 1) 90%,
+    rgba(173, 216, 230, 1) 100%
+  );
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  z-index: -1;
+  pointer-events: none;
+  transition: background-size 0.3s ease-out;
+}
+
+/* Utility: hide scrollbar (used for mobile nav overflow) */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar { /* Chrome, Safari, Opera */
+  display: none;
+}
